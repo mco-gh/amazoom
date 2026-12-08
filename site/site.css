@@ -1,4 +1,4 @@
-/* Stars landing page. */
+/* Starweight landing page. */
 :root {
   color-scheme: light dark;
   &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
@@ -92,6 +92,8 @@ main > section { padding-inline: 20px; }
 /* Text sections. */
 .prose, .features, .install { max-inline-size: 760px; margin: 0 auto; padding-block: 36px; }
 .prose p { margin: 0 0 1em; }
+.policy h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); margin: 0 0 8px; letter-spacing: -0.02em; }
+.policy h2 { font-size: 1.3rem; margin: 1.6em 0 0.4em; }
 .aside { padding: 14px 18px; border-inline-start: 4px solid var(--accent); border-radius: 8px; background: var(--sunken); color: var(--muted); font-size: 0.95rem; }
 
 .table-wrap { overflow-x: auto; margin: 0 0 1em; }

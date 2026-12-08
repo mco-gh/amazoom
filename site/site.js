@@ -10,12 +10,12 @@
     input.addEventListener('change', () => {
       meta.content = input.value;
       try {
-        localStorage.setItem('stars:scheme', input.value);
+        localStorage.setItem('starweight:scheme', input.value);
       } catch {}
     });
   }
   addEventListener('storage', (e) => {
-    if (e.key !== 'stars:scheme' || !e.newValue) return;
+    if (e.key !== 'starweight:scheme' || !e.newValue) return;
     meta.content = e.newValue;
     for (const input of document.querySelectorAll('#scheme input')) input.checked = input.value === e.newValue;
   });
@@ -94,11 +94,11 @@
   }
 
   if (mobile) {
-    notice.textContent = "Stars is for desktop browsers. Phones don't support extensions like it, so open this page on your computer to install it.";
+    notice.textContent = "Starweight is for desktop browsers. Phones don't support extensions like it, so open this page on your computer to install it.";
     notice.hidden = false;
   } else if (!chromium) {
     notice.textContent =
-      "Stars works in Chrome, Edge, Brave, Arc, Opera and other Chromium browsers. It doesn't run in this browser yet, so open this page in one of those to install it.";
+      "Starweight works in Chrome, Edge, Brave, Arc, Opera and other Chromium browsers. It doesn't run in this browser yet, so open this page in one of those to install it.";
     notice.hidden = false;
   }
 }

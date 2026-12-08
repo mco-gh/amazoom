@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stars: find the best-reviewed product in any Amazon search</title>
+  <title>Starweight: find the best-reviewed product in any Amazon search</title>
   <meta name="description" content="A free browser extension that re-ranks Amazon search results by how well-reviewed each product really is, weighing star ratings by how many people gave them.">
   <meta name="color-scheme" content="light">
   <script>
-    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('stars:scheme') ?? 'light'; } catch {}
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('starweight:scheme') ?? 'light'; } catch {}
   </script>
   <link rel="icon" href="./site/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./site/site.css">
@@ -18,7 +18,7 @@
     <div class="brand-wrap">
       <a class="brand" href="./">
         <img class="logo" src="./site/icon.svg" alt="" width="32" height="32">
-        <span>Stars</span>
+        <span>Starweight</span>
       </a>
       <p class="credit">Made with ❤️ by <a href="https://mco.dev/">Marc</a><a class="apps-link" href="https://mco.dev/apps/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>All apps</a></p>
     </div>
@@ -28,9 +28,9 @@
   <main>
     <section class="hero">
       <h1>Find the <em>best-reviewed</em> product in any Amazon search</h1>
-      <p class="lede">Stars is a free browser extension that re-ranks Amazon's search results by how well-reviewed each product really is, so a thousand happy buyers count for more than three.</p>
+      <p class="lede">Starweight is a free browser extension that re-ranks Amazon's search results by how well-reviewed each product really is, so a thousand happy buyers count for more than three.</p>
       <p class="hero-actions">
-        <a class="btn btn-primary" href="#install">Install Stars, free</a>
+        <a class="btn btn-primary" href="#install">Install Starweight, free</a>
         <a class="btn btn-secondary" href="#demo">Try the demo</a>
       </p>
       <p class="fine">For Chrome, Edge, Brave and other Chromium browsers on a computer. Works on amazon.com and amazon.co.uk.</p>
@@ -39,7 +39,7 @@
     <section class="demo-section" id="demo" aria-labelledby="demo-title">
       <div class="section-head">
         <h2 id="demo-title">Try it right here</h2>
-        <p>This is Stars running on a pretend search for “cordless phone”. The products are made up, but the ranking is the real extension. Switch to <strong>Amazon's order</strong> to see where each phone started, then press <strong>Scan 4 more pages</strong> to find the best phone on the list.</p>
+        <p>This is Starweight running on a pretend search for “cordless phone”. The products are made up, but the ranking is the real extension. Switch to <strong>Amazon's order</strong> to see where each phone started, then press <strong>Scan 4 more pages</strong> to find the best phone on the list.</p>
       </div>
       <div class="demo-window">
         <div class="demo-chrome" aria-hidden="true"><i></i><i></i><i></i><span>Search results for “cordless phone”</span></div>
@@ -52,8 +52,8 @@
     <section class="prose" id="why" aria-labelledby="why-title">
       <h2 id="why-title">Why the stars lie</h2>
       <p>Sort Amazon by average customer review and the top of the list fills up with products that have three or four ratings, all five stars. Sort by “featured” and you get whatever Amazon wants to sell, sponsored listings first. Neither answers the question you actually have: <em>which one do people who bought it like best?</em></p>
-      <p>The best answer is often several pages deep. Stars brings it to the top.</p>
-      <p class="aside">Stars started life in 2010 as a search engine called AmaZoom, described in <a href="https://mco.dev/a-better-way-to-search-amazon.com/">A Better Way to Search Amazon.com</a>. Amazon has since closed off the data it relied on, so it's back as an extension that works on the page you're already looking at.</p>
+      <p>The best answer is often several pages deep. Starweight brings it to the top.</p>
+      <p class="aside">Starweight started life in 2010 as a search engine called AmaZoom, described in <a href="https://mco.dev/a-better-way-to-search-amazon.com/">A Better Way to Search Amazon.com</a>. Amazon has since closed off the data it relied on, so it's back as an extension that works on the page you're already looking at.</p>
     </section>
 
     <section class="prose" id="how" aria-labelledby="how-title">
@@ -84,15 +84,15 @@
     </section>
 
     <section class="install" id="install" aria-labelledby="install-title">
-      <h2 id="install-title">Install Stars</h2>
-      <p class="install-intro">It takes about a minute. Stars isn't in the Chrome Web Store yet, so you add it yourself with Chrome's developer mode, which is designed for exactly this. In your browser it's called <strong>Starweight</strong>, the name it will have in the store.</p>
+      <h2 id="install-title">Install Starweight</h2>
+      <p class="install-intro">It takes about a minute. Starweight isn't in the Chrome Web Store yet, so you add it yourself with Chrome's developer mode, which is designed for exactly this.</p>
       <p class="notice" id="install-notice" hidden></p>
 
       <ol class="steps">
         <li>
           <div class="step-text">
-            <h3>Download Stars</h3>
-            <p><a class="btn btn-primary" id="download" href="https://github.com/mco-gh/stars/releases/latest/download/starweight.zip" download>Download starweight.zip</a></p>
+            <h3>Download Starweight</h3>
+            <p><a class="btn btn-primary" id="download" href="https://github.com/mco-gh/starweight/releases/latest/download/starweight.zip" download>Download starweight.zip</a></p>
           </div>
         </li>
         <li>
@@ -142,7 +142,7 @@
 
       <div class="faq">
         <details>
-          <summary>How do I update Stars?</summary>
+          <summary>How do I update Starweight?</summary>
           <p>Download the new <code>starweight.zip</code>, unzip it, and replace the files in your <code>starweight</code> folder with the new ones. Then open the extensions page and click the reload arrow (↻) on Starweight.</p>
         </details>
         <details>
@@ -151,7 +151,7 @@
         </details>
         <details>
           <summary>Is developer mode safe?</summary>
-          <p>Yes. It only lets you add extensions from a folder on your computer instead of from the store. Stars asks for very little: it only runs on Amazon search pages, and its one other permission saves your sort choice. Its source code is <a href="https://github.com/mco-gh/stars">on GitHub</a> for anyone to read.</p>
+          <p>Yes. It only lets you add extensions from a folder on your computer instead of from the store. Starweight asks for very little: it only runs on Amazon search pages, and its one other permission saves your sort choice. Its source code is <a href="https://github.com/mco-gh/starweight">on GitHub</a> for anyone to read.</p>
         </details>
         <details>
           <summary>Does it work in Safari or Firefox, or on my phone?</summary>
@@ -166,8 +166,9 @@
 
     <section class="prose" id="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title">Privacy</h2>
-      <p>Stars collects nothing. It has no servers, no analytics, no accounts and no affiliate links, and it never sends anything anywhere. It reads the Amazon search page you're looking at, in your own browser, and when you ask it to scan more pages it loads them from Amazon just as if you'd clicked “Next”. The only thing it saves is your choice of sort and the sponsored switch, on your own computer.</p>
-      <p class="aside">Stars is an independent project. It isn't affiliated with, endorsed by or sponsored by Amazon.</p>
+      <p>Starweight collects nothing. It has no servers, no analytics, no accounts and no affiliate links, and it never sends anything anywhere. It reads the Amazon search page you're looking at, in your own browser, and when you ask it to scan more pages it loads them from Amazon just as if you'd clicked “Next”. The only thing it saves is your choice of sort and the sponsored switch, on your own computer.</p>
+      <p>Read the full <a href="./privacy.html">privacy policy</a>.</p>
+      <p class="aside">Starweight is an independent project. It isn't affiliated with, endorsed by or sponsored by Amazon.</p>
     </section>
   </main>
 
@@ -180,7 +181,7 @@
         <label><input type="radio" name="scheme" value="dark"><span>Dark</span></label>
       </div>
     </fieldset>
-    <p><a href="https://github.com/mco-gh/stars">Source code</a></p>
+    <p><a href="https://github.com/mco-gh/starweight">Source code</a></p>
     <p>© 2026 Marc Cohen</p>
   </footer>
 

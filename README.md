@@ -1,9 +1,8 @@
 # Starweight
 
 A browser extension that re-ranks Amazon search results by how well-reviewed
-each product really is. On mco.dev it's called **Stars**
-(https://mco.dev/stars/); Starweight is its extension and Chrome Web Store
-name. It's a 2026 revival of
+each product really is, with a home page at https://mco.dev/starweight/.
+It's a 2026 revival of
 [AmaZoom (2010)](https://mco.dev/a-better-way-to-search-amazon.com/).
 
 Amazon's "sort by average customer review" puts a product with three 5-star
@@ -31,7 +30,7 @@ has no servers, analytics, or affiliate links. Your sort choice is saved locally
 
 ## Install
 
-Step-by-step instructions, with a live demo, are at https://mco.dev/stars/.
+Step-by-step instructions, with a live demo, are at https://mco.dev/starweight/.
 
 From a checkout: open `chrome://extensions`, turn on **Developer mode**, click
 **Load unpacked** and choose this folder. Then search on https://www.amazon.com
@@ -47,7 +46,7 @@ or https://www.amazon.co.uk.
   scans more pages.
 - `test/fixture.html` is a mock results page with both markup styles. Serve
   the folder over http and open it to see the UI without Amazon.
-- `index.html` and `site/` are the landing page, served at mco.dev/stars/
+- `index.html` and `site/` are the landing page, served at mco.dev/starweight/
   (this repo is a submodule of mco.dev). Its demo (`site/demo.js`) builds
   made-up results and runs the real `src/` code on them.
 
@@ -59,7 +58,7 @@ or https://www.amazon.co.uk.
    page's download button always points at the latest release:
 
    ```bash
-   gh release create v0.3.0 dist/starweight.zip --title "Starweight 0.3.0" --notes "..."
+   gh release create v0.4.0 dist/starweight.zip --title "Starweight 0.4.0" --notes "..."
    ```
 
 ```bash
@@ -71,3 +70,12 @@ comma-separated numbers. Adding another English-language Amazon site such as
 amazon.ca or amazon.com.au is just a line in `manifest.json`. Sites in other
 languages need their "out of 5 stars", "ratings" and "Sponsored" wording
 added to `src/parse.js`.
+
+## Chrome Web Store
+
+`CHROMEWEBSTORE.md` has every listing field ready to paste: descriptions,
+single purpose, permission justifications, privacy answers and version
+history. The icon, screenshots and promo tile are in `icons/` and
+`store-assets/`, rendered from HTML by `store-assets/render.mjs`. The privacy
+policy is `privacy.html`, served at https://mco.dev/starweight/privacy.html.
+

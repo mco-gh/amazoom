@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- A 1280x800 Chrome Web Store screenshot: a caption band (?h=…&p=…) above the
+     real extension UI running on the landing page's made-up demo results.
+     Rendered by render.mjs with shot-*.js setup scripts. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="../site/site.css">
+<link rel="stylesheet" href="../src/content.css">
+<style>
+  :root { color-scheme: light; }
+  body { inline-size: 1280px; block-size: 800px; overflow: hidden; background: linear-gradient(160deg, #e9f3fd, #f6f9fc 55%); }
+  .cap { display: flex; align-items: center; gap: 28px; padding: 36px 64px 26px; }
+  .cap img { inline-size: 76px; block-size: 76px; }
+  .cap h1 { margin: 0 0 6px; font-size: 40px; letter-spacing: -0.02em; color: #16202a; }
+  .cap p { margin: 0; font-size: 21px; color: #4b5866; }
+  .demo-window { margin: 0 64px; box-shadow: 0 20px 50px rgb(10 40 80 / 0.16); }
+  .demo-page { max-block-size: none; block-size: 640px; overflow: hidden; }
+</style>
+</head>
+<body>
+  <div class="cap">
+    <img src="../site/icon.svg" alt="">
+    <div><h1 id="h"></h1><p id="p"></p></div>
+  </div>
+  <div class="demo-window">
+    <div class="demo-chrome"><i></i><i></i><i></i><span>Search results for “cordless phone” (example products)</span></div>
+    <div class="demo-page"><div class="s-main-slot" id="demo-results"></div></div>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    document.getElementById('h').textContent = q.get('h') || '';
+    document.getElementById('p').textContent = q.get('p') || '';
+  </script>
+  <script src="../site/demo.js"></script>
+  <script src="../src/score.js"></script>
+  <script src="../src/parse.js"></script>
+  <script src="../src/content.js"></script>
+</body>
+</html>
