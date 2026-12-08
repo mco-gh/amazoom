@@ -1,7 +1,7 @@
-// AmaZoom scoring. Plain script (content scripts can't be modules); exposes
-// globalThis.AmaZoom.score so the node tests can load it too.
+// Starweight scoring. Plain script (content scripts can't be modules); exposes
+// globalThis.Starweight.score so the node tests can load it too.
 (() => {
-  const AZ = (globalThis.AmaZoom ??= {});
+  const AZ = (globalThis.Starweight ??= {});
 
   // A Bayesian average: every product starts with PRIOR_WEIGHT imaginary
   // ratings of PRIOR_MEAN stars, and real ratings pull it toward the true

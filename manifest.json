@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "AmaZoom",
-  "version": "0.2.0",
+  "name": "Starweight",
+  "version": "0.3.0",
   "description": "Re-ranks Amazon search results by how well-reviewed each product really is, weighing star ratings by how many people gave them.",
   "permissions": ["storage"],
   "content_scripts": [

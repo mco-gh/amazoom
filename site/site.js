@@ -10,12 +10,12 @@
     input.addEventListener('change', () => {
       meta.content = input.value;
       try {
-        localStorage.setItem('amazoom:scheme', input.value);
+        localStorage.setItem('stars:scheme', input.value);
       } catch {}
     });
   }
   addEventListener('storage', (e) => {
-    if (e.key !== 'amazoom:scheme' || !e.newValue) return;
+    if (e.key !== 'stars:scheme' || !e.newValue) return;
     meta.content = e.newValue;
     for (const input of document.querySelectorAll('#scheme input')) input.checked = input.value === e.newValue;
   });
@@ -94,11 +94,11 @@
   }
 
   if (mobile) {
-    notice.textContent = "AmaZoom is for desktop browsers. Phones don't support extensions like it, so open this page on your computer to install it.";
+    notice.textContent = "Stars is for desktop browsers. Phones don't support extensions like it, so open this page on your computer to install it.";
     notice.hidden = false;
   } else if (!chromium) {
     notice.textContent =
-      "AmaZoom works in Chrome, Edge, Brave, Arc, Opera and other Chromium browsers. It doesn't run in this browser yet, so open this page in one of those to install it.";
+      "Stars works in Chrome, Edge, Brave, Arc, Opera and other Chromium browsers. It doesn't run in this browser yet, so open this page in one of those to install it.";
     notice.hidden = false;
   }
 }

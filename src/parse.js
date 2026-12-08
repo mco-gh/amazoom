@@ -2,7 +2,7 @@
 // or a fetched later page). Amazon's markup changes often, so every field has
 // fallbacks and a card with no rating is kept, just unscored.
 (() => {
-  const AZ = (globalThis.AmaZoom ??= {});
+  const AZ = (globalThis.Starweight ??= {});
   const { parseCount, parseRating, bayesian } = AZ.score;
 
   const CARD = 'div[data-component-type="s-search-result"][data-asin]';

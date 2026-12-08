@@ -1,23 +1,25 @@
-# AmaZoom
+# Starweight
 
-A Chrome extension that re-ranks Amazon search results by how well-reviewed
-each product really is. It's a 2026 revival of
+A browser extension that re-ranks Amazon search results by how well-reviewed
+each product really is. On mco.dev it's called **Stars**
+(https://mco.dev/stars/); Starweight is its extension and Chrome Web Store
+name. It's a 2026 revival of
 [AmaZoom (2010)](https://mco.dev/a-better-way-to-search-amazon.com/).
 
 Amazon's "sort by average customer review" puts a product with three 5-star
-ratings above one with thousands of 4.7s. AmaZoom scores every product with a
-Bayesian average instead: each product starts as if it had 25 ratings of 3.5★,
-and real ratings pull it toward its true average. A few perfect ratings barely
-move the score. Thousands of strong ratings do.
+ratings above one with thousands of 4.7s. Starweight scores every product with
+a Bayesian average instead: each product starts as if it had 25 ratings of
+3.5★, and real ratings pull it toward its true average. A few perfect ratings
+barely move the score. Thousands of strong ratings do.
 
 ## What it does
 
 On an amazon.com or amazon.co.uk search results page it adds:
 
-- **A toolbar** with three sorts: Best reviewed (the AmaZoom score), Most
+- **A toolbar** with three sorts: Best reviewed (the Starweight score), Most
   ratings, and Amazon's order. It also has a **Hide sponsored** switch.
-- **A badge on every product** showing its AmaZoom rank and score, its stars
-  and rating count, and where Amazon had ranked it, with how far AmaZoom moved
+- **A badge on every product** showing its Starweight rank and score, its stars
+  and rating count, and where Amazon had ranked it, with how far Starweight moved
   it (for example "Amazon #12 ▲9"). Hover a badge to see which results page it
   came from.
 - **Scan 4 more pages**, which loads the next result pages one at a time, with
@@ -29,7 +31,7 @@ has no servers, analytics, or affiliate links. Your sort choice is saved locally
 
 ## Install
 
-Step-by-step instructions, with a live demo, are at https://mco.dev/amazoom/.
+Step-by-step instructions, with a live demo, are at https://mco.dev/stars/.
 
 From a checkout: open `chrome://extensions`, turn on **Developer mode**, click
 **Load unpacked** and choose this folder. Then search on https://www.amazon.com
@@ -45,19 +47,19 @@ or https://www.amazon.co.uk.
   scans more pages.
 - `test/fixture.html` is a mock results page with both markup styles. Serve
   the folder over http and open it to see the UI without Amazon.
-- `index.html` and `site/` are the landing page, served at mco.dev/amazoom/
+- `index.html` and `site/` are the landing page, served at mco.dev/stars/
   (this repo is a submodule of mco.dev). Its demo (`site/demo.js`) builds
   made-up results and runs the real `src/` code on them.
 
 ## Release
 
 1. Bump `version` in `manifest.json`.
-2. Run `scripts/package.sh` to build `dist/amazoom.zip` (the extension only).
-3. Make a GitHub release with that file attached as `amazoom.zip`. The landing
+2. Run `scripts/package.sh` to build `dist/starweight.zip` (the extension only).
+3. Make a GitHub release with that file attached as `starweight.zip`. The landing
    page's download button always points at the latest release:
 
    ```bash
-   gh release create v0.2.0 dist/amazoom.zip --title "AmaZoom 0.2.0" --notes "..."
+   gh release create v0.3.0 dist/starweight.zip --title "Starweight 0.3.0" --notes "..."
    ```
 
 ```bash

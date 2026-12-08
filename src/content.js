@@ -1,8 +1,8 @@
-// AmaZoom content script: runs on Amazon search result pages, scores every
+// Starweight content script: runs on Amazon search result pages, scores every
 // product card, adds a toolbar and per-card badges, and re-orders the cards.
 // Everything happens in the user's own browser, on the page they asked for.
 (() => {
-  const AZ = globalThis.AmaZoom;
+  const AZ = globalThis.Starweight;
   const { rank, PRIOR_MEAN, PRIOR_WEIGHT } = AZ.score;
   const { findSlot, parseCards, isRobotCheck } = AZ.parse;
 
@@ -53,7 +53,7 @@
       if (state.asins.has(item.asin)) continue; // the same product can recur across pages
       state.asins.add(item.asin);
       item.order = item.page * 1000 + item.pos;
-      item.el.classList.add('amz-z-card');
+      item.el.classList.add('sw-card');
       item.badge = makeBadge(item);
       (item.el.querySelector('.puis-card-container, .s-card-container') || item.el).prepend(item.badge);
       state.items.push(item);
@@ -64,28 +64,28 @@
 
   function makeBadge(item) {
     const b = document.createElement('div');
-    b.className = 'amz-z-badge';
+    b.className = 'sw-badge';
     const where = `Amazon had it at page ${item.page}, #${item.pos}`;
     if (item.score == null) {
-      b.classList.add('amz-z-unrated');
-      b.innerHTML = `<span class="amz-z-rank"></span><span class="amz-z-detail">No ratings yet</span>`;
+      b.classList.add('sw-unrated');
+      b.innerHTML = `<span class="sw-rank"></span><span class="sw-detail">No ratings yet</span>`;
       b.title = where;
     } else {
       b.innerHTML =
-        `<span class="amz-z-rank"></span>` +
-        `<span class="amz-z-score">${item.score.toFixed(2)}</span>` +
-        `<span class="amz-z-detail">${item.rating.toFixed(1)}★ from ${fmt(item.count)}</span>`;
-      b.title = `AmaZoom score ${item.score.toFixed(2)}: ${item.rating}★ from ${fmt(item.count)} ratings. ${where}.`;
+        `<span class="sw-rank"></span>` +
+        `<span class="sw-score">${item.score.toFixed(2)}</span>` +
+        `<span class="sw-detail">${item.rating.toFixed(1)}★ from ${fmt(item.count)}</span>`;
+      b.title = `Starweight score ${item.score.toFixed(2)}: ${item.rating}★ from ${fmt(item.count)} ratings. ${where}.`;
     }
-    if (item.sponsored) b.insertAdjacentHTML('beforeend', '<span class="amz-z-ad">Ad</span>');
-    b.insertAdjacentHTML('beforeend', '<span class="amz-z-was"></span>');
+    if (item.sponsored) b.insertAdjacentHTML('beforeend', '<span class="sw-ad">Ad</span>');
+    b.insertAdjacentHTML('beforeend', '<span class="sw-was"></span>');
     return b;
   }
 
   // "Amazon #12 ▲9": where Amazon ranked it among the products shown, and
-  // how far AmaZoom moved it. Hidden in Amazon's own order, where it's moot.
+  // how far Starweight moved it. Hidden in Amazon's own order, where it's moot.
   function renderMove(item, now, was, mode) {
-    const el = item.badge.querySelector('.amz-z-was');
+    const el = item.badge.querySelector('.sw-was');
     if (!now || mode === 'amazon') {
       el.hidden = true;
       return;
@@ -111,8 +111,8 @@
     for (const item of ranked) {
       const hidden = isHidden(item);
       const now = hidden ? 0 : ++n;
-      item.el.classList.toggle('amz-z-hidden', hidden);
-      item.badge.querySelector('.amz-z-rank').textContent = now ? `#${now}` : '';
+      item.el.classList.toggle('sw-hidden', hidden);
+      item.badge.querySelector('.sw-rank').textContent = now ? `#${now}` : '';
       renderMove(item, now, was.get(item), mode);
       frag.append(item.el);
     }
@@ -184,7 +184,7 @@
 
   function buildBar() {
     const host = document.createElement('div');
-    host.id = 'amz-z-bar';
+    host.id = 'sw-bar';
     const root = host.attachShadow({ mode: 'open' });
     root.innerHTML = `
       <style>
@@ -204,8 +204,8 @@
         #status { color: #565959; }
         .how { color: #565959; font-size: 12px; flex-basis: 100%; margin: 0; }
       </style>
-      <div class="bar" role="region" aria-label="AmaZoom">
-        <span class="logo">🔍 AmaZoom</span>
+      <div class="bar" role="region" aria-label="Starweight">
+        <span class="logo">⭐ Starweight</span>
         <span class="seg" role="group" aria-label="Sort by">
           <button data-mode="best" title="Star rating weighted by how many people rated it">Best reviewed</button>
           <button data-mode="count">Most ratings</button>
@@ -239,7 +239,7 @@
 
   async function init() {
     slot = findSlot(document);
-    if (!slot || document.getElementById('amz-z-bar')) return;
+    if (!slot || document.getElementById('sw-bar')) return;
     const page = pageOf(location.href);
     const items = parseCards(document, page);
     if (!items.length) return;
@@ -248,7 +248,7 @@
     state.lastPage = page;
 
     anchor = document.createElement('div');
-    anchor.className = 'amz-z-anchor';
+    anchor.className = 'sw-anchor';
     items[0].el.before(anchor);
 
     const bar = buildBar();

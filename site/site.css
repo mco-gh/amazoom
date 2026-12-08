@@ -1,4 +1,4 @@
-/* AmaZoom landing page. */
+/* Stars landing page. */
 :root {
   color-scheme: light dark;
   &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }

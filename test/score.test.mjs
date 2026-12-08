@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import '../src/score.js';
 
-const { bayesian, parseCount, parseRating, rank } = globalThis.AmaZoom.score;
+const { bayesian, parseCount, parseRating, rank } = globalThis.Starweight.score;
 
 test('parseCount handles Amazon formats', () => {
   assert.equal(parseCount('12,345'), 12345);
