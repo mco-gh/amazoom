@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AmaZoom: find the best-reviewed product in any Amazon search</title>
+  <meta name="description" content="A free browser extension that re-ranks Amazon search results by how well-reviewed each product really is, weighing star ratings by how many people gave them.">
+  <meta name="color-scheme" content="light">
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('amazoom:scheme') ?? 'light'; } catch {}
+  </script>
+  <link rel="icon" href="./site/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site/site.css">
+  <link rel="stylesheet" href="./src/content.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="brand" href="./">
+        <img class="logo" src="./site/icon.svg" alt="" width="32" height="32">
+        <span>AmaZoom</span>
+      </a>
+      <p class="credit">Made with ❤️ by <a href="https://mco.dev/">Marc</a><a class="apps-link" href="https://mco.dev/apps/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>All apps</a></p>
+    </div>
+    <a class="btn btn-primary btn-small" href="#install">Install</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Find the <em>best-reviewed</em> product in any Amazon search</h1>
+      <p class="lede">AmaZoom is a free browser extension that re-ranks Amazon's search results by how well-reviewed each product really is, so a thousand happy buyers count for more than three.</p>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="#install">Install AmaZoom, free</a>
+        <a class="btn btn-secondary" href="#demo">Try the demo</a>
+      </p>
+      <p class="fine">For Chrome, Edge, Brave and other Chromium browsers on a computer. Works on amazon.com and amazon.co.uk.</p>
+    </section>
+
+    <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="section-head">
+        <h2 id="demo-title">Try it right here</h2>
+        <p>This is AmaZoom running on a pretend search for “cordless phone”. The products are made up, but the ranking is the real extension. Switch to <strong>Amazon's order</strong> to see where each phone started, then press <strong>Scan 4 more pages</strong> to find the best phone on the list.</p>
+      </div>
+      <div class="demo-window">
+        <div class="demo-chrome" aria-hidden="true"><i></i><i></i><i></i><span>Search results for “cordless phone”</span></div>
+        <div class="demo-page">
+          <div class="s-main-slot" id="demo-results"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="prose" id="why" aria-labelledby="why-title">
+      <h2 id="why-title">Why the stars lie</h2>
+      <p>Sort Amazon by average customer review and the top of the list fills up with products that have three or four ratings, all five stars. Sort by “featured” and you get whatever Amazon wants to sell, sponsored listings first. Neither answers the question you actually have: <em>which one do people who bought it like best?</em></p>
+      <p>The best answer is often several pages deep. AmaZoom brings it to the top.</p>
+      <p class="aside">AmaZoom started life in 2010 as a search engine, described in <a href="https://mco.dev/a-better-way-to-search-amazon.com/">A Better Way to Search Amazon.com</a>. Amazon has since closed off the data it relied on, so it's back as an extension that works on the page you're already looking at.</p>
+    </section>
+
+    <section class="prose" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How the score works</h2>
+      <p>Every product starts as if it already had <strong>25 ratings of 3.5 stars</strong>, a skeptical guess about something nobody has reviewed. Real ratings then pull the score toward the product's true average. A handful of ratings barely moves it, and thousands of ratings settle it.</p>
+      <div class="table-wrap">
+        <table class="examples">
+          <caption>Three example products</caption>
+          <thead><tr><th scope="col">Stars</th><th scope="col">Ratings</th><th scope="col">AmaZoom score</th></tr></thead>
+          <tbody>
+            <tr><td>5.0 ★</td><td>3</td><td><span class="score">3.66</span></td></tr>
+            <tr><td>4.2 ★</td><td>50,000</td><td><span class="score">4.20</span></td></tr>
+            <tr class="win"><td>4.7 ★</td><td>3,104</td><td><span class="score">4.69</span> <span class="best">Best</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So the 4.7-star product with three thousand ratings beats both the three perfect ratings and the 50,000 lukewarm ones. (For the curious: the score is a Bayesian average, <code>(25 × 3.5 + stars × ratings) ÷ (25 + ratings)</code>.)</p>
+    </section>
+
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">What it adds to Amazon</h2>
+      <ul>
+        <li><strong>Three ways to sort.</strong> Best reviewed, most ratings, or Amazon's own order, one click apart.</li>
+        <li><strong>A badge on every product</strong> with its rank, score and ratings, and how far it moved: “Amazon #12 ▲9”.</li>
+        <li><strong>Hide sponsored.</strong> Clear out the ads with one switch.</li>
+        <li><strong>Scan more pages.</strong> Pulls in the next few pages of results, gently, one at a time, so the best product can come from page 5.</li>
+      </ul>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Install AmaZoom</h2>
+      <p class="install-intro">It takes about a minute. AmaZoom isn't in the Chrome Web Store yet, so you add it yourself with Chrome's developer mode, which is designed for exactly this.</p>
+      <p class="notice" id="install-notice" hidden></p>
+
+      <ol class="steps">
+        <li>
+          <div class="step-text">
+            <h3>Download AmaZoom</h3>
+            <p><a class="btn btn-primary" id="download" href="https://github.com/mco-gh/amazoom/releases/latest/download/amazoom.zip" download>Download amazoom.zip</a></p>
+          </div>
+        </li>
+        <li>
+          <div class="step-text">
+            <h3>Unzip it and put the folder somewhere safe</h3>
+            <p>Double-click <code>amazoom.zip</code> to get an <code>amazoom</code> folder (on Windows, right-click it and choose <strong>Extract All</strong>). Move the folder somewhere you'll keep it, such as Documents: your browser runs AmaZoom from there, so don't delete it.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-text">
+            <h3>Open your browser's extensions page</h3>
+            <p>Copy this address, paste it into the address bar and press Enter. (Web pages aren't allowed to link to it, so it has to be typed or pasted.)</p>
+          </div>
+          <div class="mock mock-address">
+            <code id="ext-url">chrome://extensions</code>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="ext-url" aria-label="Copy the extensions page address">
+                <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                <svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                <span>Copy</span>
+              </button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+        </li>
+        <li>
+          <div class="step-text">
+            <h3>Turn on Developer mode</h3>
+            <p id="devmode-where">It's a switch in the top-right corner of the extensions page.</p>
+          </div>
+          <div class="mock mock-toggle" aria-hidden="true"><span>Developer mode</span><i></i></div>
+        </li>
+        <li>
+          <div class="step-text">
+            <h3>Click “Load unpacked” and choose the folder</h3>
+            <p>Pick the <code>amazoom</code> folder from step 2 (the one with <code>manifest.json</code> inside). AmaZoom appears in your list of extensions.</p>
+          </div>
+          <div class="mock mock-buttons" aria-hidden="true"><span class="on">Load unpacked</span><span>Pack extension</span><span>Update</span></div>
+        </li>
+        <li>
+          <div class="step-text">
+            <h3>Search on Amazon</h3>
+            <p>Search on <a href="https://www.amazon.com/">amazon.com</a> or <a href="https://www.amazon.co.uk/">amazon.co.uk</a>. The AmaZoom bar appears above the results, already sorted by best reviewed.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="faq">
+        <details>
+          <summary>How do I update AmaZoom?</summary>
+          <p>Download the new <code>amazoom.zip</code>, unzip it, and replace the files in your <code>amazoom</code> folder with the new ones. Then open the extensions page and click the reload arrow (↻) on AmaZoom.</p>
+        </details>
+        <details>
+          <summary>How do I remove it?</summary>
+          <p>Open the extensions page, click <strong>Remove</strong> on AmaZoom, then delete the <code>amazoom</code> folder. You can turn Developer mode back off too.</p>
+        </details>
+        <details>
+          <summary>Is developer mode safe?</summary>
+          <p>Yes. It only lets you add extensions from a folder on your computer instead of from the store. AmaZoom asks for very little: it only runs on Amazon search pages, and its one other permission saves your sort choice. Its source code is <a href="https://github.com/mco-gh/amazoom">on GitHub</a> for anyone to read.</p>
+        </details>
+        <details>
+          <summary>Does it work in Safari or Firefox, or on my phone?</summary>
+          <p>Not yet. It works in desktop Chrome, Edge, Brave, Arc, Opera and other browsers built on Chromium. Phone browsers don't support extensions like this one.</p>
+        </details>
+        <details>
+          <summary>Which Amazon sites does it work on?</summary>
+          <p>amazon.com and amazon.co.uk for now.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="prose" id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy</h2>
+      <p>AmaZoom collects nothing. It has no servers, no analytics, no accounts and no affiliate links, and it never sends anything anywhere. It reads the Amazon search page you're looking at, in your own browser, and when you ask it to scan more pages it loads them from Amazon just as if you'd clicked “Next”. The only thing it saves is your choice of sort and the sponsored switch, on your own computer.</p>
+      <p class="aside">AmaZoom is an independent project. It isn't affiliated with, endorsed by or sponsored by Amazon.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <fieldset class="appearance">
+      <legend>Appearance</legend>
+      <div class="segmented" id="scheme">
+        <label><input type="radio" name="scheme" value="light dark"><span>System</span></label>
+        <label><input type="radio" name="scheme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="scheme" value="dark"><span>Dark</span></label>
+      </div>
+    </fieldset>
+    <p><a href="https://github.com/mco-gh/amazoom">Source code</a></p>
+    <p>© 2026 Marc Cohen</p>
+  </footer>
+
+  <script src="./site/demo.js"></script>
+  <script src="./src/score.js"></script>
+  <script src="./src/parse.js"></script>
+  <script src="./src/content.js"></script>
+  <script src="./site/site.js"></script>
+</body>
+</html>

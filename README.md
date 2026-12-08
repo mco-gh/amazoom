@@ -27,11 +27,13 @@ On an amazon.com or amazon.co.uk search results page it adds:
 Everything runs in your own browser, on the page you asked for. The extension
 has no servers, analytics, or affiliate links. Your sort choice is saved locally.
 
-## Try it
+## Install
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and choose this folder.
-3. Search on https://www.amazon.com or https://www.amazon.co.uk.
+Step-by-step instructions, with a live demo, are at https://mco.dev/amazoom/.
+
+From a checkout: open `chrome://extensions`, turn on **Developer mode**, click
+**Load unpacked** and choose this folder. Then search on https://www.amazon.com
+or https://www.amazon.co.uk.
 
 ## Develop
 
@@ -43,6 +45,20 @@ has no servers, analytics, or affiliate links. Your sort choice is saved locally
   scans more pages.
 - `test/fixture.html` is a mock results page with both markup styles. Serve
   the folder over http and open it to see the UI without Amazon.
+- `index.html` and `site/` are the landing page, served at mco.dev/amazoom/
+  (this repo is a submodule of mco.dev). Its demo (`site/demo.js`) builds
+  made-up results and runs the real `src/` code on them.
+
+## Release
+
+1. Bump `version` in `manifest.json`.
+2. Run `scripts/package.sh` to build `dist/amazoom.zip` (the extension only).
+3. Make a GitHub release with that file attached as `amazoom.zip`. The landing
+   page's download button always points at the latest release:
+
+   ```bash
+   gh release create v0.2.0 dist/amazoom.zip --title "AmaZoom 0.2.0" --notes "..."
+   ```
 
 ```bash
 node --test test/*.mjs
