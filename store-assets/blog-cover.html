@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Text-free cover for blog themes that lay the post title over the image
+     (2000x1100, rendered at 2x from a 1000x550 layout). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html { zoom: 2; }
+  html, body { margin: 0; }
+  body { position: relative; inline-size: 1000px; block-size: 550px; overflow: hidden;
+         background: radial-gradient(circle at 78% 45%, #2f7fd0, #0b5cad 45%, #062a52 100%); }
+  svg { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+  <svg viewBox="0 0 1000 550" aria-hidden="true">
+    <defs>
+      <path id="star" d="M0-10 2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5 -5.9 8.1 -4.7 1.5 -9.5-3.1 -2.9-4Z"/>
+      <linearGradient id="fade" x1="0" x2="1">
+        <stop offset="0" stop-color="#041d3a" stop-opacity="0.55"/>
+        <stop offset="0.55" stop-color="#041d3a" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- scattered stars, sparse on the left where the title sits -->
+    <g fill="#fff">
+      <use href="#star" transform="translate(90 70) scale(0.5)" opacity="0.10"/>
+      <use href="#star" transform="translate(300 480) scale(0.7)" opacity="0.08"/>
+      <use href="#star" transform="translate(470 60) scale(0.45)" opacity="0.10"/>
+      <use href="#star" transform="translate(580 500) scale(0.6)" opacity="0.10"/>
+      <use href="#star" transform="translate(940 70) scale(0.8)" opacity="0.14"/>
+      <use href="#star" transform="translate(965 300) scale(0.5)" opacity="0.12"/>
+      <use href="#star" transform="translate(910 500) scale(0.9)" opacity="0.12"/>
+      <use href="#star" transform="translate(640 120) scale(0.55)" opacity="0.12"/>
+    </g>
+    <g fill="#f5c04a">
+      <use href="#star" transform="translate(200 120) scale(0.6)" opacity="0.25"/>
+      <use href="#star" transform="translate(560 430) scale(0.8)" opacity="0.30"/>
+      <use href="#star" transform="translate(880 180) scale(1.1)" opacity="0.45"/>
+    </g>
+
+    <!-- the Starweight magnifier, large and soft -->
+    <g transform="translate(760 255)">
+      <circle r="150" fill="#fff" opacity="0.07"/>
+      <circle r="150" fill="none" stroke="#fff" stroke-width="30" opacity="0.22"/>
+      <path d="M106 106 L200 200" stroke="#fff" stroke-width="44" stroke-linecap="round" opacity="0.22"/>
+      <use href="#star" transform="scale(7.2)" fill="#f5c04a" opacity="0.85"/>
+    </g>
+
+    <rect width="1000" height="550" fill="url(#fade)"/>
+  </svg>
+</body>
+</html>
