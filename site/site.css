@@ -114,6 +114,13 @@ main > section { padding-inline: 20px; }
 .install { max-inline-size: 860px; }
 .install-intro { margin: 0 0 18px; color: var(--muted); }
 .notice { margin: 0 0 18px; padding: 14px 18px; border-radius: 10px; background: light-dark(#fff6e0, #3a2e10); color: light-dark(#6b4a00, #ffd98a); font-weight: 600; }
+.store-cta { margin: 0 0 14px; }
+.btn-large { min-block-size: 56px; padding: 0 28px; font-size: 1.1rem; }
+.install .fine { margin: 0 0 10px; color: var(--muted); }
+.manual { margin: 24px 0 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.manual > summary { padding: 14px 18px; font-weight: 700; cursor: pointer; }
+.manual > p { margin: 0; padding: 0 18px 16px; color: var(--muted); }
+.manual .steps { margin: 0; padding: 0 14px 14px; }
 .steps { counter-reset: step; display: grid; gap: 14px; margin: 0 0 28px; padding: 0; list-style: none; }
 .steps > li { counter-increment: step; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 12px; align-items: start; padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .steps > li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800; }

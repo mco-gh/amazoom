@@ -30,7 +30,9 @@ has no servers, analytics, or affiliate links. Your sort choice is saved locally
 
 ## Install
 
-Step-by-step instructions, with a live demo, are at https://mco.dev/starweight/.
+Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/starweight/mmmadkbihgnhpnfcoalnlbfcnpdamnid)
+(works in Chrome, Edge, Brave and other Chromium browsers). There's a live demo
+and manual install steps at https://mco.dev/starweight/.
 
 From a checkout: open `chrome://extensions`, turn on **Developer mode**, click
 **Load unpacked** and choose this folder. Then search on https://www.amazon.com
