@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Header image for blog posts and newsletters (1200x630, rendered at 2x). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html { zoom: 2; }
+  html, body { margin: 0; }
+  body { inline-size: 1200px; block-size: 630px; overflow: hidden; box-sizing: border-box;
+         display: grid; grid-template-columns: 1fr 470px; align-items: center; gap: 56px; padding: 0 72px;
+         background: radial-gradient(circle at 15% 10%, #2f7fd0, #0b5cad 50%, #072f5c);
+         font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-block-end: 30px; }
+  .brand img { inline-size: 56px; block-size: 56px; filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.3)); }
+  .brand span { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+  h1 { margin: 0 0 22px; font-size: 58px; line-height: 1.04; letter-spacing: -0.035em; font-weight: 800; text-wrap: balance; }
+  h1 em { font-style: normal; color: #f5c04a; }
+  p { margin: 0; font-size: 22px; line-height: 1.4; font-weight: 500; opacity: 0.9; text-wrap: pretty; }
+
+  .stack { display: grid; gap: 18px; }
+  .label { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.75; margin: 0 0 -8px 4px; }
+  .card { display: grid; grid-template-columns: 84px 1fr; gap: 18px; align-items: center; padding: 18px 20px;
+          border-radius: 16px; background: #fff; color: #1d2733; box-shadow: 0 18px 40px rgb(0 0 0 / 0.28); }
+  .card.loser { opacity: 0.62; transform: scale(0.94); transform-origin: left center; }
+  .thumb { inline-size: 84px; block-size: 84px; border-radius: 12px; display: grid; place-items: center; }
+  .thumb svg { inline-size: 40px; }
+  .name { font-size: 17px; font-weight: 700; margin-block-end: 6px; }
+  .rating { font-size: 16px; color: #4a5563; }
+  .rating b { color: #e8a317; letter-spacing: 1px; }
+  .badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-block-end: 8px; padding: 6px 10px;
+           border: 1px solid #b9d3ef; border-radius: 9px; background: #eef5fd; font-size: 15px; }
+  .badge .rank { font-weight: 800; color: #0b5cad; }
+  .badge .score { padding: 1px 7px; border-radius: 6px; background: #0b5cad; color: #fff; font-weight: 800; }
+  .badge .was { color: #12803c; font-weight: 700; }
+  .tag { display: inline-block; margin-block-end: 8px; padding: 3px 9px; border-radius: 6px; background: #eef0f3; color: #59636e; font-size: 13px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="brand"><img src="../site/icon.svg" alt=""><span>Starweight</span></div>
+    <h1>Three 5-star reviews shouldn't beat <em>six thousand</em>.</h1>
+    <p>A free Chrome extension that re-ranks Amazon's search results by how well-reviewed each product really is.</p>
+  </div>
+
+  <div class="stack">
+    <div class="label">Amazon's star sort</div>
+    <div class="card loser">
+      <div class="thumb" style="background:#f1e9f7"><svg viewBox="0 0 40 60"><rect x="10" y="4" width="20" height="40" rx="5" fill="#7b4a9c"/><rect x="14" y="9" width="12" height="8" rx="2" fill="#e8d6f3"/><rect x="2" y="46" width="36" height="8" rx="4" fill="#4b2c60"/></svg></div>
+      <div>
+        <span class="tag">#1 by stars</span>
+        <div class="name">Brand-new cordless phone</div>
+        <div class="rating"><b>★★★★★</b> 5.0 from 3 ratings</div>
+      </div>
+    </div>
+    <div class="label">Starweight's top pick</div>
+    <div class="card">
+      <div class="thumb" style="background:#f6ece3"><svg viewBox="0 0 40 60"><rect x="10" y="4" width="20" height="40" rx="5" fill="#8a5a36"/><rect x="14" y="9" width="12" height="8" rx="2" fill="#f6dcc3"/><rect x="2" y="46" width="36" height="8" rx="4" fill="#5a3a22"/></svg></div>
+      <div>
+        <div class="badge"><span class="rank">#1</span><span class="score">4.79</span><span class="was">Amazon #22 ▲21</span></div>
+        <div class="name">Nordwave Quiet Home Cordless Phone</div>
+        <div class="rating"><b>★★★★★</b> 4.8 from 6,412 ratings</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
