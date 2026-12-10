@@ -36,6 +36,7 @@
 .sw-was[hidden] { display: none; }
 .sw-was[data-dir="up"] { color: #067d3a; }
 .sw-was[data-dir="down"] { color: #b12704; }
+.sw-was[data-dir="match"] { color: #0b5cad; }
 .sw-ad {
   color: #6b6f70;
   font-size: 11px;

@@ -3,7 +3,7 @@
 // Everything happens in the user's own browser, on the page they asked for.
 (() => {
   const AZ = globalThis.Starweight;
-  const { rank, PRIOR_MEAN, PRIOR_WEIGHT } = AZ.score;
+  const { rank, queryWords, exactMatch, PRIOR_MEAN, PRIOR_WEIGHT } = AZ.score;
   const { findSlot, parseCards, isRobotCheck } = AZ.parse;
 
   const DEFAULTS = { mode: 'best', hideSponsored: false };
@@ -39,6 +39,7 @@
     scanning: false,
     done: false, // no more pages to scan
     message: '',
+    query: [], // the search's words, for keeping an exact match first
   };
 
   let slot, anchor, ui;
@@ -84,10 +85,18 @@
 
   // "Amazon #12 ▲9": where Amazon ranked it among the products shown, and
   // how far Starweight moved it. Hidden in Amazon's own order, where it's moot.
-  function renderMove(item, now, was, mode) {
+  // An exact match kept first says so instead.
+  function renderMove(item, now, was, mode, pinned) {
     const el = item.badge.querySelector('.sw-was');
     if (!now || mode === 'amazon') {
       el.hidden = true;
+      return;
+    }
+    if (pinned) {
+      el.hidden = false;
+      el.dataset.dir = 'match';
+      el.textContent = 'Best match';
+      el.title = "Kept first: it's Amazon's top result and matches every word of your search";
       return;
     }
     const delta = was - now;
@@ -105,7 +114,9 @@
     const isHidden = (item) => hideSponsored && item.sponsored;
     // Amazon's rank among the same visible products, so the moves add up.
     const was = new Map(rank(state.items.filter((i) => !isHidden(i)), 'amazon').map((item, i) => [item, i + 1]));
-    const ranked = rank(state.items, mode);
+    let ranked = rank(state.items, mode);
+    const pin = mode === 'amazon' ? null : exactMatch(state.items, state.query);
+    if (pin && !isHidden(pin)) ranked = [pin, ...ranked.filter((i) => i !== pin)];
     const frag = document.createDocumentFragment();
     let n = 0;
     for (const item of ranked) {
@@ -113,7 +124,7 @@
       const now = hidden ? 0 : ++n;
       item.el.classList.toggle('sw-hidden', hidden);
       item.badge.querySelector('.sw-rank').textContent = now ? `#${now}` : '';
-      renderMove(item, now, was.get(item), mode);
+      renderMove(item, now, was.get(item), mode, item === pin);
       frag.append(item.el);
     }
     anchor.after(frag);
@@ -246,6 +257,8 @@
 
     state.settings = await store.get();
     state.lastPage = page;
+    const params = new URL(location.href).searchParams;
+    state.query = queryWords(params.get('k') || params.get('field-keywords') || '');
 
     anchor = document.createElement('div');
     anchor.className = 'sw-anchor';

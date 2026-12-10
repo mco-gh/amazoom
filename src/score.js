@@ -42,5 +42,48 @@
     return [...items].sort(SORTS[mode] || SORTS.best);
   }
 
-  AZ.score = { bayesian, parseCount, parseRating, rank, PRIOR_MEAN, PRIOR_WEIGHT };
+  // Exact matches. Re-ranking by reviews is right when comparing products
+  // ("cordless phone") but wrong when you're after one item ("Eli Clifton
+  // Israel's Lobby"): a newer book with fewer ratings sinks below older ones.
+  // So when Amazon's top organic result contains every word of the search and
+  // hardly any other result does, it's what you asked for, and it stays first.
+  const FILLER = new Set(
+    ('a an the of and or by for to in on with ' +
+      'book books novel paperback hardcover hardback kindle ebook audiobook audible edition').split(' '),
+  );
+  const MAX_MATCHES = 3; // more results than this matching means a generic search
+
+  // Lowercase words without accents or apostrophes: "Israel’s" -> "israels".
+  function words(text) {
+    return String(text || '')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/['\u2018\u2019`]/g, '')
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean);
+  }
+
+  function queryWords(query) {
+    return [...new Set(words(query))].filter((w) => !FILLER.has(w));
+  }
+
+  function matchesAll(qwords, item) {
+    item.words ??= new Set(words(item.text));
+    return qwords.every((w) => item.words.has(w));
+  }
+
+  // The item to keep first, or null. `items` need `text`, `order`, `sponsored`.
+  function exactMatch(items, qwords) {
+    if (!qwords?.length) return null;
+    const matching = items.filter((i) => matchesAll(qwords, i));
+    if (!matching.length || matching.length > MAX_MATCHES) return null;
+    const top = rank(
+      items.filter((i) => !i.sponsored),
+      'amazon',
+    )[0];
+    return matching.includes(top) ? top : null;
+  }
+
+  AZ.score = { bayesian, parseCount, parseRating, rank, words, queryWords, exactMatch, PRIOR_MEAN, PRIOR_WEIGHT };
 })();

@@ -31,6 +31,7 @@ FEATURES
 • Best reviewed: results sorted by Starweight's score, which balances the star rating against the number of ratings.
 • A badge on every product with its rank, score and ratings, and how far it moved from Amazon's order (for example "Amazon #12 ▲9").
 • Most ratings and Amazon's order: switch sorts with one click.
+• Finds what you asked for: search for a particular book or product by name and Amazon's exact match stays at the top, marked "Best match".
 • Hide sponsored: clear out the ads with one switch.
 • Scan more pages: pulls in the next few pages of results, one at a time, so the best product can come from page 5.
 
@@ -127,6 +128,7 @@ Certifications (check all three):
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.5.0 | 2026-12-10 | An exact match for the search (e.g. a book title) stays first, marked "Best match" | Draft |
 | 0.4.0 | 2026-12-08 | First store submission: icons, homepage link | Published 2026-12-09 |
 | 0.3.0 | 2026-12-08 | Renamed from AmaZoom to Starweight | GitHub release only |
 | 0.2.0 | 2026-11-22 | amazon.co.uk support; Amazon rank and movement on badges | GitHub release only |

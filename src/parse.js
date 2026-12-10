@@ -62,6 +62,7 @@
         el,
         asin: el.dataset.asin,
         title: readTitle(el),
+        text: el.textContent.replace(/\s+/g, ' '), // title, author, format: for exact matches
         rating,
         count,
         score: bayesian(rating, count),
