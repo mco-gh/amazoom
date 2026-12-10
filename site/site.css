@@ -117,7 +117,7 @@ main > section { padding-inline: 20px; }
 .store-cta { margin: 0 0 14px; }
 .btn-large { min-block-size: 56px; padding: 0 28px; font-size: 1.1rem; }
 .install .fine { margin: 0 0 10px; color: var(--muted); }
-.manual { margin: 24px 0 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.manual { margin: 24px 0 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .manual > summary { padding: 14px 18px; font-weight: 700; cursor: pointer; }
 .manual > p { margin: 0; padding: 0 18px 16px; color: var(--muted); }
 .manual .steps { margin: 0; padding: 0 14px 14px; }
