@@ -20,6 +20,7 @@ code as the Chrome ZIP plus Firefox's `browser_specific_settings`:
   "collects no data" declaration. AMO reads it from the manifest, so there's no
   separate data form to fill in.
 - minimum Firefox 140 (the first version that understands that declaration)
+- no `gecko_android` key, so it isn't marked compatible with Firefox for Android
 
 **Compatible platforms**: tick **Firefox** only, not **Firefox for Android**.
 Amazon serves phones a different search page layout that Starweight hasn't been

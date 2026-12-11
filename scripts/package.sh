@@ -24,7 +24,8 @@ node -e '
       strict_min_version: "140.0",
       data_collection_permissions: { required: ["none"] },
     },
-    gecko_android: { strict_min_version: "142.0" },
+    // No gecko_android key: it would mark the add-on Android-compatible, and
+    // Amazon's phone layout is untested.
   };
   process.stdout.write(JSON.stringify(m, null, 2) + "\n");
 ' > "$ff/manifest.json"
