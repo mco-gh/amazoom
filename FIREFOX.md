@@ -117,4 +117,4 @@ On the add-on's **Edit Product Page → Images**:
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 0.5.1 | 2026-12-11 | First Firefox submission; page scans use content.fetch in Firefox | Draft |
+| 0.5.1 | 2026-12-11 | First Firefox submission; page scans use content.fetch in Firefox | Submitted 2026-12-11 |
