@@ -55,13 +55,18 @@ or https://www.amazon.co.uk.
 ## Release
 
 1. Bump `version` in `manifest.json`.
-2. Run `scripts/package.sh` to build `dist/starweight.zip` (the extension only).
-3. Make a GitHub release with that file attached as `starweight.zip`. The landing
-   page's download button always points at the latest release:
+2. Run `scripts/package.sh` to build `dist/starweight.zip` (Chrome) and
+   `dist/starweight-firefox.zip` (Firefox: the same files plus its add-on ID and
+   data declaration, which Chrome would flag as unknown manifest keys).
+3. Make a GitHub release with both attached. The landing page's download button
+   always points at the latest release's `starweight.zip`:
 
    ```bash
-   gh release create v0.4.0 dist/starweight.zip --title "Starweight 0.4.0" --notes "..."
+   gh release create v0.5.1 dist/starweight.zip dist/starweight-firefox.zip --title "Starweight 0.5.1" --notes "..."
    ```
+
+4. Upload `starweight.zip` to the Chrome Web Store (`CHROMEWEBSTORE.md`) and
+   `starweight-firefox.zip` to Firefox Add-ons (`FIREFOX.md`).
 
 ```bash
 node --test test/*.mjs

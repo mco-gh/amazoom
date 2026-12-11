@@ -28,6 +28,14 @@
     },
   };
 
+  // Fetch later result pages as the page itself would, with Amazon's cookies.
+  // Firefox gives content scripts a separate content.fetch for that (plain
+  // fetch there can act as the extension); Chrome's fetch already does it.
+  const pageFetch =
+    globalThis.chrome?.runtime?.id && typeof globalThis.content?.fetch === 'function'
+      ? (...args) => globalThis.content.fetch(...args)
+      : (...args) => fetch(...args);
+
   const fmt = (n) => n.toLocaleString('en-US');
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -162,7 +170,7 @@
         if (i > 0) await sleep(SCAN_DELAY_MS);
         const url = new URL(location.href);
         url.searchParams.set('page', page);
-        const res = await fetch(url, { credentials: 'include' });
+        const res = await pageFetch(url.href, { credentials: 'include' });
         if (!res.ok) {
           state.message = `Amazon returned ${res.status}; stopped`;
           break;

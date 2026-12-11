@@ -128,6 +128,7 @@ Certifications (check all three):
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.5.1 | 2026-12-11 | Firefox support (no change in Chrome); supersedes 0.5.0 | Draft |
 | 0.5.0 | 2026-12-10 | An exact match for the search (e.g. a book title) stays first, marked "Best match" | Draft |
 | 0.4.0 | 2026-12-08 | First store submission: icons, homepage link | Published 2026-12-09 |
 | 0.3.0 | 2026-12-08 | Renamed from AmaZoom to Starweight | GitHub release only |
