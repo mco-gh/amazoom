@@ -50,3 +50,20 @@ test('generic searches are not pinned', () => {
   assert.equal(exactMatch(items, queryWords('cordless phone')), null);
   assert.equal(exactMatch(items, queryWords('')), null);
 });
+
+test('card text keeps a label from running into the title', async () => {
+  globalThis.document ??= {}; // parse.js only touches the DOM when called
+  await import('../src/parse.js');
+  const { readText } = globalThis.Starweight.parse;
+  const text = (t) => ({ nodeType: 3, nodeValue: t });
+  const el = (name, ...childNodes) => ({ nodeType: 1, nodeName: name, childNodes });
+  const card = el('DIV',
+    el('SPAN', text('Best Seller')),
+    el('SCRIPT', text('{"keywords":"living the beatles legend"}')),
+    el('H2', el('SPAN', text('Living the Beatles Legend'))),
+    el('DIV', text('by '), el('A', text('Kenneth Womack'))));
+  assert.equal(readText(card), 'Best Seller Living the Beatles Legend by Kenneth Womack');
+  n = 0;
+  const target = item(readText(card));
+  assert.equal(exactMatch([target, item('Other Beatles book')], queryWords('living the beatles legend by kenneth womack')), target);
+});

@@ -117,4 +117,5 @@ On the add-on's **Edit Product Page → Images**:
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.5.2 | 2026-12-11 | Fix: "Best match" missed titles when Amazon put a label right before them | Draft |
 | 0.5.1 | 2026-12-11 | First Firefox submission; page scans use content.fetch in Firefox | Submitted 2026-12-11 |

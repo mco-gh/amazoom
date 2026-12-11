@@ -53,6 +53,23 @@
     return el ? el.textContent.trim() : '';
   }
 
+  // Every visible word in the card, with a space between each element's text.
+  // textContent glues neighbours together, so a label right before the title
+  // ("Best Seller" + "Living the...") became "sellerliving" and the search
+  // word "living" no longer matched. Scripts and styles aren't words.
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'NOSCRIPT']);
+  function readText(card) {
+    const parts = [];
+    const walk = (node) => {
+      for (const child of node.childNodes) {
+        if (child.nodeType === 3) parts.push(child.nodeValue);
+        else if (child.nodeType === 1 && !SKIP.has(child.nodeName)) walk(child);
+      }
+    };
+    walk(card);
+    return parts.join(' ').replace(/\s+/g, ' ').trim();
+  }
+
   // Returns plain records; `el` is the card element (in whatever document).
   function parseCards(doc, page) {
     return cardsIn(doc).map((el, i) => {
@@ -62,7 +79,7 @@
         el,
         asin: el.dataset.asin,
         title: readTitle(el),
-        text: el.textContent.replace(/\s+/g, ' '), // title, author, format: for exact matches
+        text: readText(el), // title, author, format: for exact matches
         rating,
         count,
         score: bayesian(rating, count),
@@ -78,5 +95,5 @@
     return !!doc.querySelector('form[action*="validateCaptcha"], #captchacharacters');
   }
 
-  AZ.parse = { CARD, findSlot, cardsIn, parseCards, isRobotCheck };
+  AZ.parse = { CARD, findSlot, cardsIn, parseCards, readText, isRobotCheck };
 })();

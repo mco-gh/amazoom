@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Starweight",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Re-ranks Amazon search results by how well-reviewed each product really is, weighing star ratings by how many people gave them.",
   "homepage_url": "https://mco.dev/starweight/",
   "icons": {
