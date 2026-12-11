@@ -71,23 +71,32 @@
     return added;
   }
 
+  // Built with DOM calls, not HTML strings, so nothing on the page can inject markup.
+  const span = (cls, text = '') => {
+    const el = document.createElement('span');
+    el.className = cls;
+    el.textContent = text;
+    return el;
+  };
+
   function makeBadge(item) {
     const b = document.createElement('div');
     b.className = 'sw-badge';
     const where = `Amazon had it at page ${item.page}, #${item.pos}`;
     if (item.score == null) {
       b.classList.add('sw-unrated');
-      b.innerHTML = `<span class="sw-rank"></span><span class="sw-detail">No ratings yet</span>`;
+      b.append(span('sw-rank'), span('sw-detail', 'No ratings yet'));
       b.title = where;
     } else {
-      b.innerHTML =
-        `<span class="sw-rank"></span>` +
-        `<span class="sw-score">${item.score.toFixed(2)}</span>` +
-        `<span class="sw-detail">${item.rating.toFixed(1)}★ from ${fmt(item.count)}</span>`;
+      b.append(
+        span('sw-rank'),
+        span('sw-score', item.score.toFixed(2)),
+        span('sw-detail', `${item.rating.toFixed(1)}★ from ${fmt(item.count)}`),
+      );
       b.title = `Starweight score ${item.score.toFixed(2)}: ${item.rating}★ from ${fmt(item.count)} ratings. ${where}.`;
     }
-    if (item.sponsored) b.insertAdjacentHTML('beforeend', '<span class="sw-ad">Ad</span>');
-    b.insertAdjacentHTML('beforeend', '<span class="sw-was"></span>');
+    if (item.sponsored) b.append(span('sw-ad', 'Ad'));
+    b.append(span('sw-was'));
     return b;
   }
 
@@ -233,9 +242,12 @@
         <label><input type="checkbox" id="hide"> Hide sponsored</label>
         <button id="scan"></button>
         <span id="status" aria-live="polite"></span>
-        <p class="how">Score = average stars, with every product starting as if it had ${PRIOR_WEIGHT} ratings of
-          ${PRIOR_MEAN}★. A handful of 5-star ratings can't beat thousands of 4.7s.</p>
+        <p class="how">Score = average stars, with every product starting as if it had <span id="pw"></span> ratings of
+          <span id="pm"></span>★. A handful of 5-star ratings can't beat thousands of 4.7s.</p>
       </div>`;
+
+    root.getElementById('pw').textContent = PRIOR_WEIGHT;
+    root.getElementById('pm').textContent = PRIOR_MEAN;
 
     root.addEventListener('click', async (e) => {
       const btn = e.target.closest('button');
