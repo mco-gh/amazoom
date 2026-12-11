@@ -9,6 +9,8 @@
 # The Firefox build adds browser_specific_settings (its add-on ID and the
 # "collects no data" declaration Mozilla requires). It isn't in manifest.json
 # itself because Chrome lists unknown keys as errors on its extensions page.
+# It has no gecko_android key: that would mark the add-on Android-compatible,
+# and Amazon's phone layout is untested.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf dist && mkdir dist
@@ -24,8 +26,6 @@ node -e '
       strict_min_version: "140.0",
       data_collection_permissions: { required: ["none"] },
     },
-    // No gecko_android key: it would mark the add-on Android-compatible, and
-    // Amazon's phone layout is untested.
   };
   process.stdout.write(JSON.stringify(m, null, 2) + "\n");
 ' > "$ff/manifest.json"
