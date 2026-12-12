@@ -86,3 +86,10 @@ history. The icon, screenshots and promo tile are in `icons/` and
 `store-assets/`, rendered from HTML by `store-assets/render.mjs`. The privacy
 policy is `privacy.html`, served at https://mco.dev/starweight/privacy.html.
 
+## License
+
+Code by Marc Cohen is licensed under the [Apache License 2.0](LICENSE). If you
+redistribute it or build on it, keep the [NOTICE](NOTICE) file with your copy, as the
+license requires. I'd also appreciate a credit in your README and on any website or app
+you make from it, such as: *Based on [Starweight](https://github.com/mco-gh/starweight) by Marc Cohen.*
+Third-party code and data keep their own licenses, as noted above and in `vendor/`.
